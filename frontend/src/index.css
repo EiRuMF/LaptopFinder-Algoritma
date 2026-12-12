@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { color-scheme: light; }
+  html.dark { color-scheme: dark; }
+  body {
+    @apply min-h-screen font-sans text-ink antialiased dark:text-slate-100;
+    background: linear-gradient(135deg, #f7f8ff 0%, #fdf6fb 100%);
+    background-attachment: fixed;
+  }
+  html.dark body { background: #1e2033; }
+  :focus-visible { @apply outline-none ring-2 ring-primary/50; }
+}
+
+@layer components {
+  .card {
+    @apply rounded-card border border-[#ECEEFF] bg-white shadow-soft dark:border-white/5 dark:bg-night-card;
+  }
+  .input {
+    @apply h-12 w-full rounded-[14px] border border-transparent bg-[#F4F5FF] px-4 text-sm text-ink outline-none transition
+      placeholder:text-ink-soft focus:border-primary/50 focus:ring-4 focus:ring-primary/15
+      dark:bg-night-bg dark:text-slate-100;
+  }
+  .muted { @apply text-ink-soft; }
+  .skeleton {
+    @apply rounded-xl bg-[length:800px_100%] animate-shimmer;
+    background-image: linear-gradient(90deg, rgba(124,131,253,0.08) 0%, rgba(124,131,253,0.18) 50%, rgba(124,131,253,0.08) 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
